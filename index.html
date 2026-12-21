@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CyberTyper Pro — Speed Test (Erbol edition)</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Courier New', Courier, monospace;
+            background: radial-gradient(circle at top, #1b1035 0%, #090612 100%);
+            color: #f8f9fa;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+        .terminal {
+            background: rgba(20, 14, 40, 0.9);
+            border: 2px solid lime;
+            box-shadow: 0 0 25px rgba(255, 42, 133, 0.4), inset 0 0 15px rgba(0, 240, 255, 0.2);
+            border-radius: 16px;
+            padding: 35px;
+            width: 520px;
+            text-align: center;
+        }
+        h1 {
+            color: #01f0ff;
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.7);
+            font-size: 28px;
+            margin-bottom: 8px;
+            letter-spacing: 2px;
+        }
+        .subtitle {
+            color: #b8b7d1;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            background: #110b24;
+            border: 1px solid #3d2c70;
+            border-radius: 10px;
+            padding: 12px;
+            margin-bottom: 25px;
+        }
+        .stat-box span {
+            display: block;
+            font-size: 12px;
+            color: #8f8fb8;
+        }
+        .stat-box strong {
+            font-size: 22px;
+            color: #ff2a85;
+        }
+        #word-display {
+            font-size: 36px;
+            font-weight: bold;
+            letter-spacing: 4px;
+            color: #ffe600;
+            text-shadow: 0 0 12px rgba(255, 230, 0, 0.6);
+            margin: 20px 0;
+            min-height: 45px;
+        }
+        input {
+            width: 100%;
+            padding: 14px;
+            font-size: 20px;
+            font-family: 'Courier New', Courier, monospace;
+            text-align: center;
+            background: #0d081c;
+            border: 2px solid #00f0ff;
+            border-radius: 10px;
+            color: #ffffff;
+            outline: none;
+            transition: 0.2s;
+        }
+        input:focus {
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.6);
+        }
+        button {
+            margin-top: 20px;
+            padding: 12px 28px;
+            font-size: 16px;
+            font-weight: bold;
+            font-family: 'Courier New', Courier, monospace;
+            background: linear-gradient(90deg, #ff2a85, #7928ca);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        button:hover {
+            opacity: 0.9;
+            transform: scale(1.03);
+        }
+    </style>
+</head>
+<body>
+
+<div class="terminal">
+    <h1>CYBERTYPER 2026</h1>
+    <p class="subtitle">Type the glowing word as fast as you can!</p>
+
+    <div class="stats">
+        <div class="stat-box">
+            <span>TIME LEFT</span>
+            <strong id="time">30s</strong>
+        </div>
+        <div class="stat-box">
+            <span>SCORE</span>
+            <strong id="score">0</strong>
+        </div>
+        <div class="stat-box">
+            <span>BEST</span>
+            <strong id="best">0</strong>
+        </div>
+    </div>
+
+    <div id="word-display">PRESS START</div>
+    <input type="text" id="word-input" placeholder="Type here..." disabled autocomplete="off">
+    <br>
+    <button id="start-btn" onclick="startGame()">Start Mission</button>
+</div>
+
+<script>
+    const words = [
+        "matrix", "cyber-Erbol", "galaxy", "rocket", "python", "coding",
+        "neon", "future", "server", "planet", "github", "browser",
+        "energy", "system", "pixel", "orbit", "laser", "shield"
+    ];
+
+    let timeLeft = 30;
+    let score = 0;
+    let bestScore = 0;
+    let timer = null;
+    let currentWord = "";
+
+    const wordDisplay = document.getElementById("word-display");
+    const wordInput = document.getElementById("word-input");
+    const timeEl = document.getElementById("time");
+    const scoreEl = document.getElementById("score");
+    const bestEl = document.getElementById("best");
+    const startBtn = document.getElementById("start-btn");
+
+    function startGame() {
+        timeLeft = 30;
+        score = 0;
+        timeEl.innerText = timeLeft + "s";
+        scoreEl.innerText = score;
+        wordInput.disabled = false;
+        wordInput.value = "";
+        wordInput.focus();
+        startBtn.innerText = "Restart";
+        nextWord();
+
+        clearInterval(timer);
+        timer = setInterval(function() {
+            timeLeft--;
+            timeEl.innerText = timeLeft + "s";
+            if (timeLeft <= 0) {
+                endGame();
+            }
+        }, 1000);
+    }
+
+    function nextWord() {
+        const randomIndex = Math.floor(Math.random() * words.length);
+        currentWord = words[randomIndex];
+        wordDisplay.innerText = currentWord.toUpperCase();
+    }
+
+    wordInput.addEventListener("input", function() {
+        if (wordInput.value.toLowerCase().trim() === currentWord) {
+            score++;
+            scoreEl.innerText = score;
+            wordInput.value = "";
+            nextWord();
+        }
+    });
+
+    function endGame() {
+        clearInterval(timer);
+        wordInput.disabled = true;
+        wordDisplay.innerText = "GAME OVER!";
+        if (score > bestScore) {
+            bestScore = score;
+            bestEl.innerText = bestScore;
+        }
+    }
+</script>
+
+</body>
+</html>
